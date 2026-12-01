@@ -1,6 +1,6 @@
 // 1. Initialize EmailJS
 const YOUR_PUBLIC_KEY = 'AYAC6GU15yG6Hh2Kz';
-const YOUR_SERVICE_ID = 'service_fo6tuy5';
+const YOUR_SERVICE_ID = 'service_0a46dko';
 const YOUR_TEMPLATE_ID = 'template_g1usc3p';
 emailjs.init(YOUR_PUBLIC_KEY);
 
@@ -61,7 +61,10 @@ function sendOTP() {
             startResendTimer();
         }, (error) => {
             console.error("EmailJS Error:", error);
-            alert("Failed to send OTP.");
+            const details = error && typeof error === "object"
+                ? [error.status, error.text || error.message].filter(Boolean).join(": ")
+                : String(error || "");
+            alert(`Failed to send OTP.${details ? ` ${details}` : ""}`);
         });
 }
 
@@ -147,7 +150,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
-
 
 
 
